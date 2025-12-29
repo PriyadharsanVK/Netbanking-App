@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Card Requests - Admin</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body class="admin-card-requests">
+
+<header class="top-bar">
+    <h3 class="app-title">NetBanking - Admin</h3>
+
+    <div class="top-actions">
+        <button onclick="window.location.href='admin-dashboard.html'">
+            Dashboard
+        </button>
+        <button class="secondary" onclick="logout()">Logout</button>
+        <button id="themeToggle">🌙</button>
+    </div>
+</header>
+
+<div class="container wide">
+    <h2>Pending Card Requests</h2>
+    <div class="page-actions">
+        <button class="secondary"
+                onclick="goToRejectedCards()">
+            View Rejected Requests
+        </button>
+    </div>
+
+    <div id="cardRequests"></div>
+    <div id="pagination" class="pagination"></div>
+
+    <p id="message"></p>
+</div>
+
+<script src="../../js/core/api.js"></script>
+<script src="../../js/core/auth.js"></script>
+<script src="../../js/core/toast.js"></script>
+<script src="../../js/core/theme.js"></script>
+<script src="../../js/core/pagination.js"></script>
+<script src="../../js/admin/card-requests.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Rejected Card Requests</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body class="admin-cards">
+
+<header class="top-bar">
+    <h3 class="app-title">NetBanking - Admin</h3>
+
+    <div class="top-actions">
+        <button onclick="window.location.href='admin-card-requests.html'">
+            Back
+        </button>
+        <button class="secondary" onclick="logout()">Logout</button>
+        <button id="themeToggle">🌙</button>
+    </div>
+</header>
+
+<div class="container wide">
+
+    <h2>Rejected Card Requests</h2>
+
+    <!-- Filters -->
+    <div class="filters">
+        <input id="search"
+               placeholder="Search by account ID / card type"
+               oninput="applyFilters()" />
+
+        <select id="cardType" onchange="applyFilters()">
+            <option value="">All Types</option>
+            <option value="DEBIT">Debit</option>
+            <option value="CREDIT">Credit</option>
+        </select>
+    </div>
+
+    <div id="cardRequests"></div>
+
+    <div id="pagination" class="pagination"></div>
+
+    <p id="message"></p>
+
+    <button onclick="goBack()">Back</button>
+</div>
+
+<script src="../../js/core/api.js"></script>
+<script src="../../js/core/auth.js"></script>
+<script src="../../js/core/theme.js"></script>
+<script src="../../js/core/toast.js"></script>
+<script src="../../js/admin/rejected-card-requests.js"></script>
+
+</body>
+</html>

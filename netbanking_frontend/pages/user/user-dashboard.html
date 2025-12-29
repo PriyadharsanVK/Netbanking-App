@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+
+    <meta http-equiv="Cache-Control" content="no-store">
+    <meta http-equiv="Pragma" content="no-cache">
+
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body class="user-dashboard">
+
+<header class="top-bar">
+    <h3 class="app-title">NetBanking</h3>
+
+    <div class="top-actions">
+        <button onclick="switchAccount()">Switch Account</button>
+        <button class="secondary" onclick="logout()">Logout</button>
+        <button id="themeToggle">🌙</button>
+    </div>
+</header>
+
+<div class="container">
+
+    <h2>Account Dashboard</h2>
+
+    <div class="account-summary" id="accountSummary">
+        <!-- Filled dynamically -->
+    </div>
+
+    <div class="dashboard-actions">
+        <button onclick="goToTransactions()">View Transactions</button>
+        <button onclick="goToBeneficiaries()">Beneficiaries</button>
+        <button onclick="goToTransfer()">Transfer Money</button>
+        <button onclick="goToCards()">My Cards</button>
+    </div>
+
+    <p id="message"></p>
+</div>
+
+<script src="../../js/core/api.js"></script>
+<script src="../../js/core/auth.js"></script>
+<script src="../../js/core/theme.js"></script>
+<script src="../../js/core/toast.js"></script>
+<script src="../../js/user/user-dashboard.js"></script>
+
+</body>
+</html>

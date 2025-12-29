@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Account Requests</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body class="account-requests">
+
+<header class="top-bar">
+    <h3 class="app-title">NetBanking - Admin</h3>
+
+    <div class="top-actions">
+        <button onclick="window.location.href='admin-dashboard.html'">Dashboard</button>
+        <button class="secondary" onclick="logout()">Logout</button>
+        <button id="themeToggle" title="Toggle Dark Mode">🌙</button>
+    </div>
+</header>
+
+<div class="container">
+    <h2>Pending Account Requests</h2>
+    <button onclick="goToRejected()">View Rejected Requests
+        <span id="rejectedCount" class="badge">0</span>
+    </button>
+<br><br>
+
+    <div id="requests"></div>
+    <div id="pagination" class="pagination">
+    </div>
+
+    <p id="message"></p>
+
+    <button onclick="goBack()">Back</button>
+</div>
+
+<script src="../../js/core/api.js"></script>
+<script src="../../js/core/auth.js"></script>
+<script src="../../js/core/toast.js"></script>
+<script src="../../js/core/theme.js"></script>
+<script src="../../js/core/pagination.js"></script>
+<script src="../../js/admin/account-requests.js"></script>
+
+</body>
+</html>

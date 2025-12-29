@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Cards</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body class="user-cards">
+
+<header class="top-bar">
+    <h3 class="app-title">NetBanking</h3>
+
+    <div class="top-actions">
+        <button onclick="goBack()">Dashboard</button>
+        <button class="secondary" onclick="logout()">Logout</button>
+        <button id="themeToggle">🌙</button>
+    </div>
+</header>
+
+<div class="container">
+
+    <h2>My Cards</h2>
+
+    <!-- Cards List -->
+    <div id="cards" class="cards-container"></div>
+
+    <hr>
+
+    <!-- Request Card -->
+    <h3>Request New Card</h3>
+
+    <form id="cardRequestForm">
+        <select id="cardType" required>
+            <option value="">Select Card Type</option>
+            <option value="DEBIT">Debit Card</option>
+            <option value="CREDIT">Credit Card</option>
+        </select>
+
+        <button type="submit">Request Card</button>
+    </form>
+
+    <p id="message"></p>
+</div>
+
+<script src="../../js/core/api.js"></script>
+<script src="../../js/core/auth.js"></script>
+<script src="../../js/core/theme.js"></script>
+<script src="../../js/core/toast.js"></script>
+<script src="../../js/user/cards.js"></script>
+
+</body>
+</html>

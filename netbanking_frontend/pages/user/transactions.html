@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Transactions</title>
+
+    <meta http-equiv="Cache-Control" content="no-store">
+    <meta http-equiv="Pragma" content="no-cache">
+
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body class="user-transactions">
+
+<header class="top-bar">
+    <h3 class="app-title">NetBanking</h3>
+
+    <div class="top-actions">
+        <button onclick="goBack()">Dashboard</button>
+        <button class="secondary" onclick="logout()">Logout</button>
+        <button id="themeToggle">🌙</button>
+    </div>
+</header>
+
+<div class="container wide">
+
+    <h2>Transaction Statement</h2>
+
+    <!-- Filters -->
+    <div class="filters">
+        <select id="typeFilter" onchange="applyFilters()">
+            <option value="">All Types</option>
+            <option value="CREDIT">Credit</option>
+            <option value="DEBIT">Debit</option>
+            <option value="ADD_FUNDS">Add Funds</option>
+        </select>
+
+        <select id="orderFilter" onchange="applyFilters()">
+            <option value="desc">Newest First</option>
+            <option value="asc">Oldest First</option>
+        </select>
+
+        <!-- <button onclick="applyFilters()">Apply</button> -->
+    </div>
+
+    <!-- Table -->
+    <table class="user-table">
+        <thead>
+        <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Balance After</th>
+            <th>Description</th>
+        </tr>
+        </thead>
+        <tbody id="transactionsBody">
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <div id="pagination" class="pagination"></div>
+
+    <p id="message"></p>
+</div>
+
+<script src="../../js/core/api.js"></script>
+<script src="../../js/core/auth.js"></script>
+<script src="../../js/core/theme.js"></script>
+<script src="../../js/core/toast.js"></script>
+<script src="../../js/core/pagination.js"></script>
+<script src="../../js/user/transactions.js"></script>
+
+</body>
+</html>

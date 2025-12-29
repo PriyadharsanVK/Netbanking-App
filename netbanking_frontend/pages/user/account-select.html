@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Select Account</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<header class="top-bar">
+    <h3 class="app-title">NetBanking</h3>
+    <div class="top-actions">
+        <button class="secondary" onclick="logout()">Logout</button>
+        <button id="themeToggle" title="Toggle Dark Mode">🌙</button>
+    </div>
+</header>
+
+<div class="container">
+    <h2>Select Account</h2>
+
+    <div class="account-list" id="accounts"></div>
+
+    <div class="account-actions">
+        <button id="continueBtn" style="display:none;">
+            Continue
+        </button>
+
+        <button id="requestBtn" class="secondary" onclick="window.location.href='account-request.html'">
+            Request New Account
+        </button>
+    </div>
+    
+    <p id="message"></p>
+</div>
+
+<script src="../../js/core/api.js"></script>
+<script src="../../js/core/auth.js"></script>
+<script src="../../js/core/theme.js"></script>
+<script src="../../js/core/toast.js"></script>
+<script src="../../js/user/account.js"></script>
+
+</body>
+</html>

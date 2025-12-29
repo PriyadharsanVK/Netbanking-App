@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Beneficiaries</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body class="user-dashboard">
+
+<header class="top-bar">
+    <h3 class="app-title">NetBanking</h3>
+    <div class="top-actions">
+        <button onclick="goBack()">Dashboard</button>
+        <button class="secondary" onclick="logout()">Logout</button>
+        <button id="themeToggle">🌙</button>
+    </div>
+</header>
+
+<div class="container wide">
+
+    <h2>Beneficiaries</h2>
+
+    <!-- Add Beneficiary -->
+    <form id="beneficiaryForm">
+        <input type="text" id="name" placeholder="Beneficiary Name" required>
+        <input type="text" id="accountNumber" placeholder="Account Number" required>
+        <button type="submit">Add Beneficiary</button>
+    </form>
+
+    <p id="message"></p>
+
+    <hr>
+
+    <!-- Beneficiary List -->
+    <div id="beneficiaryList"></div>
+
+</div>
+
+<script src="../../js/core/api.js"></script>
+<script src="../../js/core/auth.js"></script>
+<script src="../../js/core/theme.js"></script>
+<script src="../../js/core/toast.js"></script>
+<script src="../../js/user/beneficiaries.js"></script>
+
+</body>
+</html>

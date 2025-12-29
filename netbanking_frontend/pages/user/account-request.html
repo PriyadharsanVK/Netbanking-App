@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Request New Account</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+<header class="top-bar">
+    <h3 class="app-title">NetBanking</h3>
+
+    <div class="top-actions">
+        <button onclick="window.location.href='account-select.html'">
+            Back
+        </button>
+        <button class="secondary" onclick="logout()">Logout</button>
+        <button id="themeToggle" title="Toggle Dark Mode">🌙</button>
+    </div>
+</header>
+
+<div class="container">
+    <h2>Request New Account</h2>
+
+    <form id="accountRequestForm">
+
+        <input type="text" id="fullName" placeholder="Full Name" required>
+
+        <input type="text" id="phone" placeholder="Phone Number" required>
+        <input type="email" id="email" placeholder="Email" required>
+
+        <select id="accountType" required>
+            <option value="">Select Account Type</option>
+            <option value="SAVINGS">Savings</option>
+            <option value="CURRENT">Current</option>        
+        </select>
+        <br><br>
+
+        <button type="submit">Submit Request</button>
+
+        <p id="message"></p>
+
+    </form>
+</div>
+
+<script src="../../js/core/auth.js"></script>
+<script src="../../js/core/api.js"></script>
+<script src="../../js/core/toast.js"></script>
+<script src="../../js/core/theme.js"></script>
+<script src="../../js/user/account-request.js"></script>
+
+</body>
+</html>

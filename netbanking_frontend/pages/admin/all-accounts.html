@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Accounts - Admin</title>
+
+    <meta http-equiv="Cache-Control" content="no-store">
+    <meta http-equiv="Pragma" content="no-cache">
+
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body class="admin-accounts">
+
+<header class="top-bar">
+    <h3 class="app-title">NetBanking - Admin</h3>
+
+    <div class="top-actions">
+        <button onclick="window.location.href='admin-dashboard.html'">Dashboard</button>
+        <button class="secondary" onclick="logout()">Logout</button>
+        <button id="themeToggle" title="Toggle Dark Mode">🌙</button>
+    </div>
+</header>
+
+<div class="container wide">
+
+    <h2>All Accounts</h2>
+    <!-- ===== Filters ===== -->
+    <div class="filters">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search by account no or email"
+            oninput="applyFilters()"/>
+
+        <select id="accountType" onchange="applyFilters()">
+            <option value="">All Types</option>
+            <option value="SAVINGS">Savings</option>
+            <option value="CURRENT">Current</option>
+        </select>
+
+        <select id="status" onchange="applyFilters()">
+            <option value="">All Status</option>
+            <option value="ACTIVE">Active</option>
+            <option value="FROZEN">Frozen</option>
+            <option value="CLOSED">Closed</option>
+        </select>
+
+        <!-- <button onclick="applyFilters()">Apply</button> -->
+    </div>
+
+    <table class="admin-table">
+        <thead>
+        <tr>
+            <th>Account No</th>
+            <th>User Email</th>
+            <th>Account Type</th>
+            <th>Balance</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody id="accountsTableBody">
+        <!-- dynamically filled -->
+        </tbody>
+    </table>
+
+    <div id="pagination" class="pagination"></div>
+
+    <p id="message"></p>
+</div>
+
+<!-- ===== Admin Credit Modal ===== -->
+<div id="creditModal" class="modal hidden">
+    <div class="modal-content">
+
+        <h3>Admin Credit</h3>
+
+        <p id="creditAccountInfo"></p>
+
+        <input type="number"
+               id="creditAmount"
+               placeholder="Enter amount"
+               min="1"/>
+
+        <div class="modal-actions">
+            <button onclick="submitAdminCredit()">Credit</button>
+            <button class="secondary" onclick="closeCreditModal()">Cancel</button>
+        </div>
+
+        <p id="creditMessage"></p>
+    </div>
+</div>
+
+<script src="../../js/core/api.js"></script>
+<script src="../../js/core/auth.js"></script>
+<script src="../../js/core/toast.js"></script>
+<script src="../../js/core/theme.js"></script>
+<script src="../../js/core/pagination.js"></script>
+<script src="../../js/admin/all-accounts.js"></script>
+
+</body>
+</html>
